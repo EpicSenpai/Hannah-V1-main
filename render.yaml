@@ -1,0 +1,24 @@
+# Render Blueprint: Hannah runs as a Docker background worker.
+# Background workers do not need an open port, so "No open ports" cannot happen.
+services:
+  - type: worker
+    name: hannah-bot
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: MAX_HISTORY
+        value: "30"
+      - key: STORE_PATH
+        value: /app/data/conversations.json
+    disk:
+      name: hannah-data
+      mountPath: /app/data
+      sizeGB: 1
